@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي الجمبلياص | لعبة الأسئلة الكروية</title>
+<style>
+:root{--bg:#10152b;--panel:#1b2342;--panel2:#252f55;--ink:#f8f9ff;--muted:#b8c2e4;--a:#6ee7b7;--b:#8b9cff;--pink:#ff82b2;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 10% 0%,#344a91 0,transparent 30%),radial-gradient(circle at 100% 30%,#5c286e 0,transparent 28%),var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1000px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:clamp(24px,4vw,38px);font-weight:900}.logo span{color:var(--a)}.pill{background:#ffffff16;border:1px solid #ffffff22;padding:8px 13px;border-radius:99px;color:var(--muted);font-size:13px}
+.card{background:linear-gradient(145deg,#20294b,#171e39);border:1px solid #ffffff1c;border-radius:22px;padding:22px;box-shadow:0 16px 50px #0004;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:8px}label{color:var(--muted);font-size:14px}input,select{width:100%;background:#10172f;color:var(--ink);border:1px solid #ffffff2b;border-radius:12px;padding:13px;font-size:16px;outline:none}button{border:0;border-radius:13px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer;color:#10152b;background:linear-gradient(100deg,var(--a),#8ce5ff);transition:.15s}button:hover{transform:translateY(-1px);filter:brightness(1.06)}button.secondary{background:#ffffff14;color:var(--ink);border:1px solid #ffffff24}button.pink{background:linear-gradient(100deg,#ff8fbd,#ffc2d8)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hint{color:var(--muted);font-size:13px;line-height:1.8}.hidden{display:none!important}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}.player{background:#ffffff0d;border:1px solid #ffffff1b;border-radius:14px;padding:12px}.player b{display:block;margin-bottom:7px}.player small{color:var(--muted)}.bar{height:9px;background:#ffffff18;border-radius:20px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:100%;transition:width 1s linear}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}.question{font-size:clamp(21px,4vw,31px);line-height:1.65;font-weight:900;margin:22px 0}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.answerbox{background:#10172f;border:1px solid #ffffff22;border-radius:15px;padding:13px}.answerbox.correct{border-color:var(--a);background:#164b3b66}.answerbox.wrong{border-color:var(--pink)}.answerbox h3{margin:0 0 9px;font-size:16px}.answerbox input{margin-bottom:8px}.status{font-size:13px;color:var(--muted);min-height:20px}.timer{font-size:25px;font-weight:900;color:var(--gold)}.resultrow{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #ffffff18}.tag{font-size:12px;background:#ffffff16;border-radius:99px;padding:5px 9px;color:var(--muted)}a{color:#9debd2}.source{font-size:13px;color:var(--muted);line-height:1.8}.home-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px;margin-top:16px}.home-actions button{min-height:56px}.hero{padding:18px;border-radius:18px;background:linear-gradient(120deg,#6ee7b733,#8b9cff33,#ff82b233);border:1px solid #ffffff22}.hero h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.8}.answerbox{transition:transform .2s,border-color .2s}.answerbox:hover{transform:translateY(-2px)}.footer{text-align:center;color:#8e9ac2;font-size:12px;margin:22px}
+@media(max-width:600px){.wrap{padding:13px}.card{padding:16px}.actions button{flex:1}}
+
+body{background:linear-gradient(125deg,#111b42,#3a1d58,#0d555a,#25205b);background-size:400% 400%;animation:bgShift 18s ease infinite}
+@keyframes bgShift{0%{background-position:0% 50%;filter:hue-rotate(0deg)}50%{background-position:100% 50%;filter:hue-rotate(28deg)}100%{background-position:0% 50%;filter:hue-rotate(0deg)}}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(65px);opacity:.26;pointer-events:none;animation:orb 13s ease-in-out infinite alternate}
+body:before{width:42vw;height:42vw;background:#28e6b5;top:-12vw;left:-10vw}
+body:after{width:38vw;height:38vw;background:#ff5ba7;right:-10vw;bottom:-12vw;animation-delay:-5s}
+@keyframes orb{to{transform:translate(8vw,7vh) scale(1.18)}}
+.card{background:linear-gradient(145deg,#222d55dc,#151d3ee8);backdrop-filter:blur(14px);box-shadow:0 20px 70px #0006}
+.home-screen{min-height:72vh;display:flex;flex-direction:column;justify-content:center}
+.home-hero{position:relative;overflow:hidden;border-radius:26px;padding:clamp(22px,5vw,44px);background:linear-gradient(115deg,#111a39d9,#263d75b8),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=85') center/cover;border:1px solid #ffffff38;box-shadow:0 22px 60px #0006}
+.home-hero:after{content:"⚽";position:absolute;left:5%;bottom:-25px;font-size:clamp(90px,18vw,190px);opacity:.13;transform:rotate(-18deg)}
+.home-hero h1{font-size:clamp(34px,7vw,64px);margin:0 0 10px;text-shadow:0 5px 25px #0008}
+.home-hero p{font-size:clamp(15px,2.3vw,19px);max-width:560px;line-height:1.9;color:#e1eaff}
+.home-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.category-card{position:relative;overflow:hidden;min-height:190px;border:1px solid #ffffff3a;border-radius:22px;padding:0;background:#172142;box-shadow:0 12px 35px #0004;text-align:right;color:white;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.category-card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 20px 45px #0007}
+.category-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.58;transition:transform .6s,opacity .3s}
+.category-card:hover img{transform:scale(1.08);opacity:.75}
+.category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d22f5,transparent 88%)}
+.category-card .cat-content{position:absolute;z-index:1;right:18px;left:18px;bottom:17px}
+.category-card strong{font-size:23px;display:block}
+.category-card small{display:inline-block;margin-top:8px;color:#c9ffe9;background:#ffffff20;padding:5px 10px;border-radius:30px}
+.category-card.coming{filter:saturate(.78);background:radial-gradient(circle at 18% 15%,#21d4fd38,transparent 42%),linear-gradient(135deg,#182a45,#10172b)}.category-card.coming:nth-child(3){background:radial-gradient(circle at 82% 15%,#b8ff3530,transparent 42%),linear-gradient(135deg,#25213f,#10172b)}
+.category-card.coming small{color:#ffe6a6}
+.menu-title{display:flex;align-items:center;gap:10px;margin:24px 0 10px}
+.menu-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ffffff55)}
+.menu-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:15px}
+.menu-buttons button{min-height:54px}
+.back-home{margin-bottom:12px}
+button,.pill,.tag{transition:all .22s ease}
+button:hover{box-shadow:0 8px 22px #0004}
+@media(max-width:600px){.home-screen{min-height:auto}.category-card{min-height:170px}.home-hero{padding:24px}}
+
+
+/* Jamblyas sports-arena redesign */
+:root{--bg:#070b18;--panel:#111a30;--panel2:#172744;--ink:#f7fbff;--muted:#a9bad0;--a:#b8ff35;--b:#21d4fd;--pink:#ff4f9a;--gold:#ffd166;--line:#ffffff20}
+body{font-family:Tahoma,"Arial",sans-serif;background:radial-gradient(ellipse at 50% -15%,#264e76 0%,transparent 45%),linear-gradient(135deg,#060a14,#101b33 48%,#10132c);background-size:100% 100%;color:var(--ink)}
+.wrap{max-width:1120px;padding:clamp(14px,3vw,30px)}
+.top{padding:8px 2px 16px}.logo{letter-spacing:-1.2px;text-shadow:0 5px 28px #21d4fd55}.logo span{color:var(--a)}
+.pill{background:#081321b8;border:1px solid #b8ff3540;color:#d7e8f6;backdrop-filter:blur(10px);font-weight:700}
+.card{border:1px solid #8db9ff25;border-radius:28px;background:linear-gradient(145deg,#172642f2,#0b1428f5 72%);box-shadow:0 24px 80px #0008, inset 0 1px #ffffff13;backdrop-filter:blur(18px);padding:clamp(17px,3vw,30px)}
+.home-screen{min-height:78vh;justify-content:center;gap:6px}
+.home-hero{min-height:300px;display:flex;flex-direction:column;justify-content:center;padding:clamp(25px,6vw,60px);border-radius:26px;border:1px solid #b8ff3544;background:linear-gradient(100deg,#06101beF 0%,#07172bd9 52%,#07132199 100%),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=85') center/cover;box-shadow:0 20px 55px #0008,inset 0 0 60px #21d4fd18}
+.home-hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,var(--a),var(--b),var(--pink));opacity:.95}
+.home-hero h1{max-width:720px;font-size:clamp(38px,7vw,76px);line-height:1.12;letter-spacing:-2px;text-shadow:0 8px 30px #000b}.home-hero p{font-size:clamp(16px,2vw,20px);font-weight:600;color:#e5f3ff;max-width:590px}
+.hero-orbit{position:absolute;left:clamp(15px,6vw,80px);top:50%;width:clamp(130px,22vw,240px);height:clamp(130px,22vw,240px);transform:translateY(-50%);pointer-events:none;perspective:700px}
+.hero-ball{position:absolute;width:72%;height:72%;left:8%;top:12%;border-radius:50%;background:radial-gradient(circle at 28% 24%,#fff 0 3%,#d9e4eb 8%,#293b50 33%,#080f1b 68%);box-shadow:inset -18px -20px 30px #000b,inset 9px 8px 15px #fff9,0 28px 38px #0009;transform:rotateX(18deg) rotateY(-25deg);animation:ballFloat 5s ease-in-out infinite}
+.hero-ball:before{content:"";position:absolute;inset:28%;border:3px solid #18263a;border-radius:25%;transform:rotate(25deg);box-shadow:0 0 0 12px #ffffff12}
+.hero-cup{position:absolute;right:0;bottom:0;font-size:clamp(50px,8vw,90px);filter:drop-shadow(0 14px 12px #000b);transform:rotate(9deg);animation:cupFloat 4s ease-in-out infinite}
+@keyframes ballFloat{50%{transform:translateY(-13px) rotateX(25deg) rotateY(18deg)}}@keyframes cupFloat{50%{transform:translateY(-9px) rotate(2deg)}}
+.menu-title{margin:24px 0 13px}.menu-title h2{font-size:clamp(19px,2.5vw,25px);letter-spacing:-.4px}.menu-title:after{background:linear-gradient(90deg,transparent,var(--a)88)}
+.home-categories{gap:18px}.category-card{min-height:220px;border-radius:22px;border:1px solid #ffffff2b;background:#101b30;box-shadow:0 18px 38px #0007;isolation:isolate}.category-card:before{content:"";position:absolute;z-index:1;inset:0;border:1px solid #b8ff3530;border-radius:inherit;pointer-events:none}.category-card:after{background:linear-gradient(0deg,#050a15 0%,#07101c88 48%,#07101c10 100%)}.category-card img{opacity:.68;filter:saturate(1.2) contrast(1.06)}.category-card:hover img{opacity:.88}.category-card strong{font-size:26px;text-shadow:0 4px 15px #000}.category-card small{background:#b8ff35;color:#101b20;font-weight:900;padding:7px 13px}
+.category-card.coming small{background:#ffd166;color:#241b08}.category-card:disabled{cursor:default;opacity:.75}
+.hero{border:1px solid #b8ff3540;border-radius:20px;background:linear-gradient(110deg,#b8ff351b,#21d4fd15,#ff4f9a10);padding:22px;overflow:hidden}.hero h2{font-size:clamp(24px,4vw,34px);margin:0 0 7px}.hero p{line-height:1.9;color:#c6d6e8;margin:0}.setup-hero{position:relative}.mini-ball{position:absolute;left:28px;top:50%;width:90px;height:90px;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 28% 25%,#fff,#aebdca 18%,#263a50 58%,#080d17 78%);box-shadow:inset -12px -13px 18px #000b,0 12px 24px #0008}.setup-hero h2,.setup-hero p{position:relative;z-index:1;max-width:75%}
+.grid{gap:14px}.field label{color:#c4d5e9;font-weight:800}.field input,.field select,input,select{background:#081326;color:#f7fbff;border:1px solid #ffffff25;border-radius:14px;padding:14px;font-weight:700;box-shadow:inset 0 2px 8px #0004}input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px #b8ff3520;outline:0}
+button{background:linear-gradient(110deg,#c7ff46,#8be52e);color:#10190d;border-radius:14px;padding:14px 20px;font-weight:1000;box-shadow:0 8px 22px #b8ff3524, inset 0 1px #ffffff9c;letter-spacing:.1px}button:hover{transform:translateY(-3px);box-shadow:0 13px 28px #b8ff3538}button.secondary{background:linear-gradient(135deg,#203653,#13243c);color:#edf7ff;border:1px solid #ffffff26;box-shadow:0 8px 22px #0004,inset 0 1px #ffffff16}button.pink{background:linear-gradient(110deg,#ff6da8,#ff9a77);color:#260d1a}
+.actions{gap:12px}.home-actions button,.menu-buttons button{min-height:58px}
+.qhead{align-items:center;gap:12px}.tag{background:#1c3450;border:1px solid #ffffff20;color:#e2f0ff;font-weight:800;padding:7px 12px}.timer{font-size:clamp(26px,4vw,36px);color:var(--a);text-shadow:0 0 20px #b8ff3555}.bar{height:11px;background:#ffffff18;border:1px solid #ffffff12}.bar>i{background:linear-gradient(90deg,var(--a),var(--b),var(--pink));box-shadow:0 0 16px #21d4fd55}
+.question{font-size:clamp(23px,4vw,36px);line-height:1.65;margin:28px 0;font-weight:1000;text-shadow:0 5px 20px #0005}.answers{gap:14px}.answerbox{background:linear-gradient(145deg,#14243d,#0a1427);border:1px solid #ffffff20;border-radius:18px;padding:17px;box-shadow:0 12px 25px #0003}.answerbox.correct{background:linear-gradient(145deg,#123c36,#102a2b);border-color:#b8ff35}.answerbox.wrong{border-color:#ff4f9a}.answerbox h3{font-size:18px}.answerbox input{font-size:18px;padding:16px}.status{font-weight:700;line-height:1.8}
+.question-visual{display:none!important}.footer{color:#8fa6c1;border-top:1px solid #ffffff12;padding-top:18px}.resultrow{border-bottom:1px solid #ffffff20;padding:16px 10px;font-size:16px}.resultrow:first-child{background:linear-gradient(90deg,#b8ff3517,transparent);border-radius:12px}.hint{color:#aebfd5;line-height:1.9}.source{color:#b8cbe0}
+@media(max-width:650px){.home-hero{min-height:270px}.hero-orbit{opacity:.42;left:-15px}.home-hero h1,.home-hero p{position:relative;z-index:2;max-width:82%}.category-card{min-height:185px}.mini-ball{width:58px;height:58px;opacity:.35}.setup-hero h2,.setup-hero p{max-width:100%}.qhead{font-size:12px}.actions button{flex:1}.card{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+/* Extra arena features */
+.home-hero{isolation:isolate}.home-hero>*{position:relative;z-index:1}.home-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050b18 0%,#07172bc9 55%,transparent);z-index:0}
+.home-hero .hero-orbit{z-index:0}.home-actions button{position:relative;overflow:hidden}.home-actions button:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,#ffffff24,transparent);transform:translateX(-120%);transition:.5s}.home-actions button:hover:after{transform:translateX(120%)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}.stat-tile{padding:18px;border-radius:18px;background:linear-gradient(145deg,#1d3454,#101a30);border:1px solid #b8ff3530;text-align:center}.stat-tile strong{display:block;font-size:clamp(24px,4vw,34px);color:var(--a)}.stat-tile span{font-size:13px;color:var(--muted)}
+.achievement{display:flex;align-items:center;gap:12px;padding:13px;border-radius:15px;background:#ffffff0b;border:1px solid #ffffff1a;margin:9px 0}.achievement .medal{font-size:28px}.achievement.locked{opacity:.42;filter:grayscale(1)}
+.mode-note{padding:12px 15px;border-radius:14px;background:#b8ff3510;border:1px solid #b8ff3530;color:#e7f5d5;margin-top:12px;font-size:13px;line-height:1.8}
+#extendTime{background:linear-gradient(100deg,#ffd166,#ff9d66);color:#24180a}.live-streak{color:var(--gold);font-weight:900}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.rules-actions{margin-top:22px}.rules-actions button:first-child{min-width:min(260px,100%);box-shadow:0 8px 26px #b8ff3530}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="logo">🏆 تحدّي <span>الجمبلياص</span></div><div class="pill">تحدّي كورة ومعلومات · من لاعب لـ4 لاعبين</div></header>
+<section id="home" class="card home-screen">
+<div class="home-hero"><div class="hero-orbit" aria-hidden="true"><div class="hero-ball"></div><div class="hero-cup">🏆</div></div><div class="pill">مستعد تثبت إنك كينج الكورة؟</div><h1>🏆 تحدّي الجمبلياص</h1><p>ورّي صحابك مين عنده المعلومة الصح! جاوب بسرعة، لمّ نقاط، واطلع على القمة.</p></div>
+<div class="menu-title"><h2>اختار ساحة اللعب</h2></div>
+<div class="home-categories">
+<button class="category-card" id="homeFootball" type="button"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=85" alt="ملعب كرة قدم حقيقي" onerror="this.remove()"><span class="cat-content"><strong>⚽ كرة القدم</strong><small>يلا نلعب</small></span></button>
+<button class="category-card coming" type="button" disabled><span class="cat-content"><strong>🌍 دول</strong><small>قريبًا</small></span></button>
+<button class="category-card coming" type="button" disabled><span class="cat-content"><strong>📖 أسئلة دينية</strong><small>قريبًا</small></span></button>
+</div>
+<div class="home-actions"><button id="dailyBtn">⚡ تحدي سريع</button><button class="secondary" id="statsBtn">📊 إحصائياتي</button><button class="secondary" id="achievementsBtn">🏅 إنجازاتي</button></div>
+<div class="hint" style="margin-top:18px">العب، اجمع إنجازات، وخلّي اسمك يتكتب في تاريخ الجمبلياص 🔥</div>
+</section>
+<section id="setup" class="card hidden">
+<button class="secondary back-home" id="backHome" type="button">← ارجع للرئيسية</button><div class="hero setup-hero"><div class="mini-ball" aria-hidden="true"></div><h2>⚽ تحدّي كرة القدم</h2><p>ظبّط الماتش زي ما تحب، وبعدها ورّينا شطارتك!</p></div><div class="menu-title"><h2>ظبط الماتش</h2></div><div class="grid">
+<div class="field"><label>هتلعبوا كام واحد؟</label><select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="field"><label>موضوع الأسئلة</label><select id="topic"><option value="all">كل المواضيع</option><option>كأس العالم</option><option>دوري أبطال أوروبا</option><option>كرة القدم المصرية</option><option>تاريخ وأرقام</option><option>اللاعبون والأندية</option></select></div>
+<div class="field"><label>اختيار موضوع الأسئلة</label><select id="topicMode"><option value="manual">أنا اللي هختار</option><option value="random">فاجئني بموضوع عشوائي</option></select></div>
+<div class="field"><label>معاك كام ثانية؟</label><select id="seconds"><option>15</option><option selected>30</option><option>45</option></select></div>
+<div class="field"><label>عايز كام سؤال؟</label><select id="total"></select></div>
+<div class="field"><label>نظام الماتش</label><select id="gameMode"><option value="classic">كلاسيك – نقاط عادية</option><option value="gold">أسئلة ذهبية كل 5 أسئلة</option><option value="streak">سلسلة الانتصارات – بونص للاستمرار</option><option value="mix">كل المفاجآت مع بعض</option></select></div>
+</div>
+<div id="names" class="grid" style="margin-top:15px"></div>
+<div class="menu-title"><h2>اختار تحديك بسرعة</h2></div><div class="menu-buttons"><button class="secondary" id="quickFootball">كل الكورة</button><button class="secondary" id="quickWorld">🏆 كأس العالم</button><button class="secondary" id="quickUefa">🌟 دوري أبطال أوروبا</button><button class="secondary" id="quickEgypt">🇪🇬 الكرة المصرية</button></div>
+<div class="actions"><button id="start">ابدأ التحدي 🔥</button><button class="secondary" id="historyBtn">ماتشاتك القديمة</button><button class="secondary" id="rulesBtn">إزاي نلعب؟</button></div>
+<p class="hint">بنك الأسئلة لسه بيتوسّع. بننوّع الأسئلة حسب الموضوع والصعوبة، ومش بنكرر السؤال في نفس الماتش. ومش هنقول إن فيه أسئلة أكتر من الموجود فعلًا.</p>
+</section>
+<section id="game" class="card hidden">
+<div class="qhead"><span id="progress">السؤال 1</span><span id="category" class="tag"></span><span id="difficulty" class="tag"></span><span class="timer" id="timer">30</span></div><div class="bar"><i id="timebar"></i></div>
+<div class="question" id="question"></div><div id="answers" class="answers"></div>
+<div class="actions"><button id="submit">أكد إجابتك</button><button class="secondary" id="extendTime" type="button">⏱️ +5 ثواني (مرة واحدة)</button><button class="secondary hidden" id="next">اللي بعده ←</button></div>
+<div id="streakInfo" class="hint"></div>
+<div id="feedback" class="hint"></div>
+</section>
+<section id="finish" class="card hidden"><h2>خلصنا الماتش! 🏁</h2><div id="final"></div><div class="actions"><button id="again">ماتش جديد</button><button class="secondary" id="showHistory">شوف السجل</button></div></section>
+<section id="history" class="card hidden"><h2>📚 ماتشاتك القديمة</h2><div id="historyList"></div><div class="actions"><button class="secondary" id="back">ارجع</button><button class="pink" id="clearHistory">امسح السجل</button></div></section>
+<section id="rules" class="card hidden"><h2>إزاي نلعب؟</h2><p class="hint">كل واحد ليه دور وصفحة إجابة لوحده. بعد ما يجاوب، سلّم الجهاز للي بعده. ولما كل الناس تخلص، هنكشف الإجابات ونشوف مين كسب. السهل بنقطة، المتوسط بنقطتين، والصعب بـ3 نقاط. في الأنظمة الخاصة ممكن تلاقي سؤال ذهبي أو بونص سلسلة إجابات صح.</p><div class="actions rules-actions"><button id="rulesStart" type="button">⚽ فهمت.. يلا نلعب!</button><button class="secondary" id="rulesBack">ارجع</button></div></section>
+<section id="stats" class="card hidden"><h2>📊 إحصائياتك</h2><div id="statsContent"></div><button class="secondary" id="statsBack">ارجع للرئيسية</button></section>
+<section id="achievements" class="card hidden"><h2>🏅 دولاب الإنجازات</h2><p class="hint">كل إنجاز بتفتحه بيفضل محفوظ على نفس الجهاز.</p><div id="achievementList"></div><button class="secondary" id="achievementsBack">ارجع للرئيسية</button></section>
+<div class="footer">تحدي الجمبلياص · نسخة تجريبية · شغّالة على الكمبيوتر والموبايل</div></div>
+<script>
+const bank=[
+{t:"كأس العالم",d:"متوسط",q:"من هو المنتخب الذي واجهته إيطاليا في نهائي كأس العالم 2006؟",a:["فرنسا","فرنسا"],s:"FIFA – سجل نهائي كأس العالم 2006",u:"https://www.fifa.com/tournaments/mens/worldcup/2006germany"},
+{t:"كأس العالم",d:"صعب",q:"من سجّل هدف الفوز لألمانيا الغربية في نهائي كأس العالم 1990؟",a:["أندرياس بريمه","بريمه","andreas brehme"],s:"FIFA – كأس العالم 1990",u:"https://www.fifa.com/tournaments/mens/worldcup/1990italy"},
+{t:"كأس العالم",d:"سهل",q:"في أي دولة أُقيمت بطولة كأس العالم 2010؟",a:["جنوب أفريقيا","جنوب افريقيا","south africa"],s:"FIFA – كأس العالم 2010",u:"https://www.fifa.com/tournaments/mens/worldcup/2010south-africa"},
+{t:"دوري أبطال أوروبا",d:"متوسط",q:"أي نادٍ فاز بنهائي دوري أبطال أوروبا 2004 أمام موناكو؟",a:["بورتو","fc porto","porto"],s:"UEFA – نهائي 2004",u:"https://www.uefa.com/uefachampionsleague/"},
+{t:"دوري أبطال أوروبا",d:"صعب",q:"من سجّل هدف ريال مدريد الحاسم في نهائي دوري الأبطال 2014 خلال الوقت الإضافي؟",a:["غاريث بيل","جاريث بيل","gareth bale"],s:"UEFA – نهائي 2014",u:"https://www.uefa.com/uefachampionsleague/"},
+{t:"دوري أبطال أوروبا",d:"متوسط",q:"ما النادي الذي واجهه ليفربول في نهائي دوري أبطال أوروبا 2005؟",a:["ميلان","ac milan","ميلان الايطالي"],s:"UEFA – نهائي 2005",u:"https://www.uefa.com/uefachampionsleague/"},
+{t:"كرة القدم المصرية",d:"متوسط",q:"من كان منافس الأهلي في نهائي دوري أبطال أفريقيا 2012؟",a:["الترجي","الترجي التونسي","esperance"],s:"CAF – دوري أبطال أفريقيا",u:"https://www.cafonline.com/"},
+{t:"كرة القدم المصرية",d:"صعب",q:"في أي عام تُوّج الزمالك بلقب دوري أبطال أفريقيا للمرة الخامسة؟",a:["2002","٢٠٠٢"],s:"CAF – سجل أبطال دوري أبطال أفريقيا",u:"https://www.cafonline.com/"},
+{t:"تاريخ وأرقام",d:"متوسط",q:"ما أول منتخب أوروبي فاز بكأس العالم خارج قارة أوروبا؟",a:["إسبانيا","اسبانيا","spain"],s:"FIFA – كأس العالم 2010",u:"https://www.fifa.com/tournaments/mens/worldcup/2010south-africa"},
+{t:"تاريخ وأرقام",d:"صعب",q:"من هو أول لاعب سجّل في خمس نسخ مختلفة من كأس العالم للرجال؟",a:["كريستيانو رونالدو","cristiano ronaldo","رونالدو البرتغالي"],s:"FIFA – سجلات كأس العالم",u:"https://www.fifa.com/tournaments/mens/worldcup"},
+{t:"اللاعبون والأندية",d:"متوسط",q:"أي نادٍ انتقل منه لويس سواريز إلى برشلونة عام 2014؟",a:["ليفربول","liverpool"],s:"FC Barcelona – تاريخ النادي/اللاعب",u:"https://www.fcbarcelona.com/"},
+{t:"اللاعبون والأندية",d:"صعب",q:"مع أي نادٍ فاز ديدييه دروغبا بدوري أبطال أوروبا عام 2012؟",a:["تشيلسي","chelsea"],s:"UEFA – نهائي 2012",u:"https://www.uefa.com/uefachampionsleague/"},
+{t:"تاريخ وأرقام",d:"سهل",q:"ما اسم الجائزة التي تُمنح سنويًا لأفضل لاعب كرة قدم في العالم من مجلة فرانس فوتبول؟",a:["الكرة الذهبية","بالون دور","ballon d'or","ال ballon d'or"],s:"France Football – Ballon d'Or",u:"https://www.francefootball.fr/"},
+{t:"كأس العالم",d:"صعب",q:"من المنتخب الذي أقصى البرازيل من كأس العالم 1986 في ربع النهائي؟",a:["فرنسا","فرنسا بركلات الترجيح"],s:"FIFA – كأس العالم 1986",u:"https://www.fifa.com/tournaments/mens/worldcup/1986mexico"},
+{t:"دوري أبطال أوروبا",d:"سهل",q:"في أي مدينة أُقيم نهائي دوري أبطال أوروبا 2023؟",a:["إسطنبول","اسطنبول","istanbul"],s:"UEFA – نهائي 2023",u:"https://www.uefa.com/uefachampionsleague/"}
+,{t:"كأس العالم",d:"متوسط",q:"من فاز بجائزة أفضل لاعب في كأس العالم 2014؟",a:["ليونيل ميسي","ميسي","lionel messi"],s:"FIFA – كأس العالم 2014",u:"https://www.fifa.com/tournaments/mens/worldcup/2014brazil"}
+,{t:"كأس العالم",d:"سهل",q:"أي منتخب استضاف كأس العالم 1998؟",a:["فرنسا","france"],s:"FIFA – كأس العالم 1998",u:"https://www.fifa.com/tournaments/mens/worldcup/1998france"}
+,{t:"كأس العالم",d:"متوسط",q:"من واجه ألمانيا في نهائي كأس العالم 2002؟",a:["البرازيل","brazil"],s:"FIFA – كأس العالم 2002",u:"https://www.fifa.com/tournaments/mens/worldcup/2002korea-japan"}
+,{t:"كأس العالم",d:"صعب",q:"من سجّل هدف ألمانيا الوحيد في نهائي كأس العالم 2014؟",a:["ماريو غوتزه","ماريو جوتزه","mario gotze"],s:"FIFA – كأس العالم 2014",u:"https://www.fifa.com/tournaments/mens/worldcup/2014brazil"}
+,{t:"كأس العالم",d:"متوسط",q:"أي منتخب خسر نهائي كأس العالم 2018 أمام فرنسا؟",a:["كرواتيا","croatia"],s:"FIFA – كأس العالم 2018",u:"https://www.fifa.com/tournaments/mens/worldcup/2018russia"}
+,{t:"كأس العالم",d:"صعب",q:"من سجّل هدف الفوز لألمانيا الغربية في نهائي 1954 المعروف بمعجزة برن؟",a:["هيلموت ران","هلموت ران","helmut rahn"],s:"FIFA – كأس العالم 1954",u:"https://www.fifa.com/tournaments/mens/worldcup"}
+,{t:"دوري أبطال أوروبا",d:"سهل",q:"من فاز بأول نسخة من كأس أوروبا للأندية البطلة عام 1956؟",a:["ريال مدريد","real madrid"],s:"UEFA – تاريخ دوري أبطال أوروبا",u:"https://www.uefa.com/uefachampionsleague/history/"}
+,{t:"دوري أبطال أوروبا",d:"متوسط",q:"أي فريق هزمه مانشستر يونايتد في نهائي دوري الأبطال 1999؟",a:["بايرن ميونخ","بايرن ميونيخ","bayern munich"],s:"UEFA – نهائي 1999",u:"https://www.uefa.com/uefachampionsleague/history/"}
+,{t:"دوري أبطال أوروبا",d:"متوسط",q:"أي فريق واجهه بايرن ميونخ في نهائي دوري الأبطال 2013؟",a:["بوروسيا دورتموند","دورتموند","borussia dortmund"],s:"UEFA – نهائي 2013",u:"https://www.uefa.com/uefachampionsleague/history/"}
+,{t:"دوري أبطال أوروبا",d:"متوسط",q:"من فاز بنهائي دوري الأبطال 2020 أمام باريس سان جيرمان؟",a:["بايرن ميونخ","بايرن ميونيخ","bayern munich"],s:"UEFA – نهائي 2020",u:"https://www.uefa.com/uefachampionsleague/history/"}
+,{t:"دوري أبطال أوروبا",d:"سهل",q:"أي نادٍ فاز بنهائي دوري الأبطال 2021 أمام مانشستر سيتي؟",a:["تشيلسي","chelsea"],s:"UEFA – نهائي 2021",u:"https://www.uefa.com/uefachampionsleague/history/"}
+,{t:"دوري أبطال أوروبا",d:"متوسط",q:"من كان منافس ريال مدريد في نهائي دوري الأبطال 2022؟",a:["ليفربول","liverpool"],s:"UEFA – نهائي 2022",u:"https://www.uefa.com/uefachampionsleague/history/"}
+,{t:"دوري أبطال أوروبا",d:"متوسط",q:"أي فريق واجهه مانشستر سيتي في نهائي دوري الأبطال 2023؟",a:["إنتر ميلان","انتر ميلان","inter milan"],s:"UEFA – نهائي 2023",u:"https://www.uefa.com/uefachampionsleague/history/"}
+,{t:"كرة القدم المصرية",d:"متوسط",q:"أي منتخب واجهته مصر في نهائي كأس أمم أفريقيا 2006؟",a:["كوت ديفوار","ساحل العاج","ivory coast"],s:"CAF – كأس أمم أفريقيا",u:"https://www.cafonline.com/"}
+,{t:"كرة القدم المصرية",d:"متوسط",q:"من كان منافس مصر في نهائي كأس أمم أفريقيا 2010؟",a:["غانا","ghana"],s:"CAF – كأس أمم أفريقيا 2010",u:"https://www.cafonline.com/"}
+,{t:"كرة القدم المصرية",d:"صعب",q:"أي نادٍ تونسي واجهه الأهلي في نهائي دوري أبطال أفريقيا 2006؟",a:["الصفاقسي","النادي الصفاقسي","cs sfaxien"],s:"CAF – دوري أبطال أفريقيا",u:"https://www.cafonline.com/"}
+,{t:"اللاعبون والأندية",d:"متوسط",q:"من أي نادٍ انتقل كريستيانو رونالدو إلى ريال مدريد عام 2009؟",a:["مانشستر يونايتد","مانشستر يونايتد الانجليزي","manchester united"],s:"Manchester United / Real Madrid – سجل الانتقالات",u:"https://www.realmadrid.com/"}
+,{t:"اللاعبون والأندية",d:"متوسط",q:"ما النادي الذي لعب له نيمار قبل انتقاله إلى برشلونة عام 2013؟",a:["سانتوس","santos"],s:"FC Barcelona – ملف نيمار",u:"https://www.fcbarcelona.com/"}
+,{t:"اللاعبون والأندية",d:"صعب",q:"مع أي نادٍ فاز أندريس إنييستا بدوري أبطال أوروبا أربع مرات؟",a:["برشلونة","fc barcelona","barcelona"],s:"UEFA – سجل دوري أبطال أوروبا",u:"https://www.uefa.com/uefachampionsleague/"}
+,{t:"تاريخ وأرقام",d:"متوسط",q:"ما المنتخب الذي فاز بأول نسخة من كأس العالم عام 1930؟",a:["أوروغواي","اوروجواي","uruguay"],s:"FIFA – كأس العالم 1930",u:"https://www.fifa.com/tournaments/mens/worldcup/1930uruguay"}
+
+];
+const topicPhotos={
+"كأس العالم":{src:"https://file.fin.co.id/uploads/fin-sport/images/2025/11/16/irlandia-lolos-playoff-piala-dunia-usai-tekuk-hungaria-lewat-drama-hattrick-parrott-225230.png",alt:"كأس العالم في ملعب كرة قدم",credit:"صورة فوتوغرافية لكأس العالم"},
+"دوري أبطال أوروبا":{src:"https://www.abendzeitung-muenchen.de/storage/image/8/5/3/6/1116358_fancybox_1ACZQZ_M8BuSX.jpg",alt:"كأس دوري أبطال أوروبا",credit:"صورة فوتوغرافية لكأس دوري أبطال أوروبا"},
+"كرة القدم المصرية":{src:"https://africanfootball.com/bp_images/2018/10/06838922w.jpg",alt:"منتخب مصر في مباراة دولية",credit:"صورة أرشيفية لمنتخب مصر في مباراة دولية"},
+"تاريخ وأرقام":{src:"https://www.afaejal.mx/images/professional-soccer-stadium-match-action-grass-fie.jpg",alt:"لقطة من مباراة كرة قدم",credit:"صورة فوتوغرافية لمباراة كرة قدم"},
+"اللاعبون والأندية":{src:"https://img.championat.com/s/1200x630/news/big/r/i/kakim-budet-novyj-sezon-medialigi_17107993622070576924.jpg",alt:"لاعبون يتنافسون على الكرة",credit:"صورة فوتوغرافية لمباراة كرة قدم"}
+};
+const $=id=>document.getElementById(id);
+let players=[],questions=[],idx=0,seconds=30,left=30,tick=null,locked=false,topicNow="",playerTurn=0,turnAnswers=[],gameMode="classic",extendedThisTurn=false;
+for(let n=10;n<=35;n++)$("total").add(new Option(n,n));
+function show(id){["home","setup","game","finish","history","rules","stats","achievements"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function renderNames(){let n=+$ ("count").value;$("names").innerHTML="";for(let i=0;i<n;i++){let d=document.createElement("div");d.className="field";d.innerHTML=`<label>اسم اللاعب ${i+1}</label><input id="p${i}" maxlength="18" placeholder="اللاعب ${i+1}">`;$("names").append(d)}}
+$("count").onchange=renderNames;renderNames();
+$("topicMode").onchange=()=>{$("topic").disabled=$("topicMode").value==="random"};
+$("rulesBtn").onclick=()=>show("rules");$("rulesBack").onclick=()=>show("setup");$("rulesStart").onclick=()=>show("setup");
+$("historyBtn").onclick=$("showHistory").onclick=()=>{renderHistory();show("history")};$("back").onclick=()=>show("setup");
+$("clearHistory").onclick=()=>{if(confirm("مسح ماتشاتك القديمة من هذا الجهاز؟")){localStorage.removeItem("jumbliasHistory");renderHistory()}};
+function startMatch(forcedTopic=null){
+let n=+$ ("count").value;players=Array.from({length:n},(_,i)=>({name:$ ("p"+i).value.trim()||"اللاعب "+(i+1),score:0,correct:0,wrong:0,streak:0,bestStreak:0,extended:false}));
+seconds=+$ ("seconds").value;gameMode=$("gameMode").value;let topic=forcedTopic || ($("topicMode").value==="random"?"all":$("topic").value);
+topicNow=topic==="all"?($("topicMode").value==="random"?"فاجئني بموضوع عشوائي":"كل المواضيع"):topic;
+let pool=bank.filter(x=>topic==="all"||x.t===topic),wanted=+$ ("total").value;
+if(pool.length<wanted){alert(`المتاح دلوقتي في الموضوع ده ${pool.length} سؤال بس من غير تكرار، وإنت مختار ${wanted}. قلّل عدد الأسئلة أو اختار «كل المواضيع». مش هنكرر أسئلة.`);return}
+let groups={"سهل":[],"متوسط":[],"صعب":[]};pool.forEach(q=>groups[q.d].push(q));Object.values(groups).forEach(a=>shuffle(a));
+questions=[];let keys=["سهل","متوسط","صعب"],cursor=0;while(questions.length<wanted){let available=keys.filter(k=>groups[k].length);if(!available.length)break;let k=available[cursor%available.length];questions.push(groups[k].pop());cursor++}shuffle(questions);
+idx=0;turnAnswers=[];playerTurn=0;show("game");if(players.length===1)beginTurn();else showPassScreen();
+}
+$("homeFootball").onclick=()=>show("setup");
+$("dailyBtn").onclick=()=>{ $("count").value="1";renderNames();$("p0").value="بطل النهارده";$("topicMode").value="random";$("topic").disabled=true;$("seconds").value="15";$("total").value="10";$("gameMode").value="mix";startMatch("all"); };
+$("statsBtn").onclick=()=>{renderStats();show("stats")};$("achievementsBtn").onclick=()=>{renderAchievements();show("achievements")};
+$("statsBack").onclick=$("achievementsBack").onclick=()=>show("home");
+$("backHome").onclick=()=>show("home");
+$("start").onclick=()=>startMatch();
+$("quickFootball").onclick=()=>startMatch("all");
+$("quickWorld").onclick=()=>startMatch("كأس العالم");
+$("quickUefa").onclick=()=>startMatch("دوري أبطال أوروبا");
+$("quickEgypt").onclick=()=>startMatch("كرة القدم المصرية");
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function showPassScreen(){clearInterval(tick);locked=true;let p=players[playerTurn],q=questions[idx];$("progress").textContent=`السؤال ${idx+1} من ${questions.length} · دور اللاعب ${playerTurn+1} من ${players.length}`;$("category").textContent=q.t;$("difficulty").textContent=q.d;$("timer").textContent="—";$("timebar").style.width="100%";$("question").textContent=`${q.q}`;$("answers").innerHTML=`<div class="answerbox" style="grid-column:1/-1;text-align:center;padding:28px"><div style="font-size:22px;font-weight:900;margin-bottom:12px">📱 ادي الجهاز لـ ${esc(p.name)}</div><p class="hint">الدور عليك دلوقتي. خليك مركز ومتخليش حد يشوف إجابتك 😉</p><button id="readyTurn">أنا ${esc(p.name)} — يلا جاوب</button></div>`;$("submit").classList.add("hidden");$("extendTime").classList.add("hidden");$("next").classList.add("hidden");$("feedback").textContent="";$("readyTurn").onclick=beginTurn}
+function beginTurn(){locked=false;extendedThisTurn=false;let p=players[playerTurn],q=questions[idx];$("progress").textContent=`السؤال ${idx+1} من ${questions.length}`;$("category").textContent=q.t;$("difficulty").textContent=q.d;$("question").textContent=q.q;$("answers").innerHTML=`<div class="answerbox" style="grid-column:1/-1"><h3>دور: ${esc(p.name)}</h3><input id="oneAnswer" autocomplete="off" placeholder="اكتب إجابتك هنا يا بطل"><div class="status" id="turnStatus">إجابتك مش هتظهر لباقي اللاعبين.</div></div>`;$("submit").classList.remove("hidden");$("extendTime").classList.remove("hidden");$("submit").disabled=false;$("submit").textContent="تأكيد إجابتي";$("feedback").textContent="";$("extendTime").disabled=p.extended;$("streakInfo").textContent=gameMode==="streak"||gameMode==="mix"?`🔥 سلسلة ${p.streak} إجابة صح متتالية`:"";left=seconds;updateTimer();clearInterval(tick);tick=setInterval(()=>{left--;updateTimer();if(left<=0)saveTurn()},1000);$("oneAnswer").focus()}
+function updateTimer(){$("timer").textContent=left+"ث";$("timebar").style.width=(left/seconds*100)+"%"}
+$("submit").onclick=()=>saveTurn();
+$("extendTime").onclick=()=>{let p=players[playerTurn];if(locked||p.extended)return;p.extended=true;extendedThisTurn=true;left+=5;updateTimer();$("extendTime").disabled=true;$("streakInfo").textContent="⏱️ اتضافتلك 5 ثواني! استخدمهم صح."};
+function norm(s){return (s||"").toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/[ؤ]/g,"و").replace(/[ئ]/g,"ي").replace(/[ىي]/g,"ي").replace(/[ة]/g,"ه").replace(/[گ]/g,"ك").replace(/[پ]/g,"ب").replace(/[^a-z0-9\u0600-\u06ff ]/g," ").replace(/\s+/g," ").trim()}
+function compact(s){return s.replace(/\s/g,"")}
+function editDistance(a,b){let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){let old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old}}return row[b.length]}
+function similarity(a,b){if(!a||!b)return 0;if(a===b)return 1;return 1-editDistance(a,b)/Math.max(a.length,b.length)}
+function isAnswerCorrect(user,accepted){let u=norm(user);if(!u)return false;let ut=u.split(" ").filter(Boolean),stop=new Set(["ال", "نادي", "منتخب", "فريق", "المنتخب", "النادي", "الفريق", "اللاعب", "لاعب"]);let userWords=ut.filter(w=>!stop.has(w));return accepted.some(raw=>{let a=norm(raw);if(!a)return false;let uc=compact(u),ac=compact(a);if(uc===ac)return true;
+// يقبل اختلافًا إملائيًا محدودًا بعد توحيد الهمزات والتاء المربوطة والتشكيل.
+let maxLen=Math.max(uc.length,ac.length),allowed=maxLen<=5?1:(maxLen<=10?2:2);if(Math.abs(uc.length-ac.length)<=allowed&&editDistance(uc,ac)<=allowed&&similarity(uc,ac)>=0.80)return true;
+// يقبل إضافة وصف بسيط مثل «منتخب فرنسا» أو اختلاف ترتيب الاسم المركب.
+let aw=a.split(" ").filter(w=>w&&!stop.has(w));if(aw.length&&userWords.length>=aw.length&&userWords.length<=aw.length+2){let matched=aw.every(w=>userWords.some(x=>x===w||((Math.max(x.length,w.length)>=5)&&similarity(x,w)>=0.88)));if(matched)return true}
+return false})}
+function saveTurn(){if(locked)return;locked=true;clearInterval(tick);let val=$("oneAnswer")?$("oneAnswer").value.trim():"";turnAnswers[playerTurn]=val;$("submit").disabled=true;$("submit").classList.add("hidden");$("extendTime").classList.add("hidden");playerTurn++;if(playerTurn<players.length){showPassScreen()}else revealRound()}
+function revealRound(){let q=questions[idx],basePts=q.d==="سهل"?1:q.d==="متوسط"?2:3,golden=(gameMode==="gold"||gameMode==="mix")&&(idx+1)%5===0;let pts=basePts*(golden?2:1);let rows=players.map((p,i)=>{let val=turnAnswers[i]||"",ok=isAnswerCorrect(val,q.a),bonus=0;if(ok){p.correct++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak);if((gameMode==="streak"||gameMode==="mix")&&p.streak>0&&p.streak%3===0)bonus=1;p.score+=pts+bonus}else{p.wrong++;p.streak=0}return `<div class="answerbox ${ok?'correct':'wrong'}"><b>${esc(p.name)}</b><div>${val?`إنت كتبت: ${esc(val)}`:"ملحقتش تجاوب"}</div><div class="status">${ok?`صح! +${pts+bonus} نقطة${golden?" (سؤال دهبي!)":""}${bonus?" · بونص سلسلة +1":""}`:`مش صح`}</div></div>`}).join("");$("progress").textContent=`نتيجة السؤال ${idx+1} من ${questions.length}`;$("timer").textContent="خلص الوقت";$("timebar").style.width="0%";$("answers").innerHTML=rows;$("feedback").innerHTML=`${golden?"🌟 سؤال دهبي! ":""}الإجابة الصح: <b>${esc(q.a[0])}</b> · ${pts} ${pts===1?"نقطة":"نقاط"}<br>المصدر: <a href="${q.u}" target="_blank" rel="noopener">${esc(q.s)}</a><br><span class="hint">بنقبل اختلافات إملائية وصيغ قريبة، بس التصحيح آلي وممكن يحتاج مراجعة في الإجابات اللي تحتمل أكتر من معنى.</span>`;$("submit").classList.add("hidden");$("extendTime").classList.add("hidden");$("next").textContent=idx===questions.length-1?"عرض النتيجة":"اللي بعده ←";$("next").classList.remove("hidden")}
+$("next").onclick=()=>{idx++;if(idx>=questions.length)finish();else{playerTurn=0;turnAnswers=[];showPassScreen()}};
+function finish(){show("finish");let sorted=[...players].sort((a,b)=>b.score-a.score);$("final").innerHTML=sorted.map((p,i)=>`<div class="resultrow"><b>${i+1}. ${esc(p.name)}</b><span>${p.score} نقطة · صح ${p.correct} · خطأ ${p.wrong} · دقة ${p.correct/(p.correct+p.wrong||1)*100|0}%</span></div>`).join("");let hist=JSON.parse(localStorage.getItem("jumbliasHistory")||"[]");hist.unshift({date:new Date().toLocaleString("ar-EG"),topic:topicNow,count:questions.length,players:sorted});localStorage.setItem("jumbliasHistory",JSON.stringify(hist.slice(0,50)));unlockAchievements(sorted,questions.length)}
+const medals=[{id:"first",icon:"🎮",name:"أول ماتش",desc:"كمّل أول ماتش ليك."},{id:"champ",icon:"👑",name:"ملك الساحة",desc:"اكسب ماتش."},{id:"perfect",icon:"💎",name:"الكمال",desc:"اقفل ماتش من غير أي إجابة غلط."},{id:"marathon",icon:"🏃",name:"نَفَس طويل",desc:"العب ماتش فيه 25 سؤال أو أكتر."},{id:"streak",icon:"🔥",name:"سخّن يا بطل",desc:"حقق 3 إجابات صح ورا بعض."},{id:"triple",icon:"🤝",name:"لمة الأبطال",desc:"العب ماتش بأكتر من لاعب."}];
+function unlockAchievements(sorted,total){let got=JSON.parse(localStorage.getItem("jumbliasMedals")||"[]"),add=id=>{if(!got.includes(id))got.push(id)};add("first");if(sorted.length&&sorted[0].score>0)add("champ");if(sorted.some(p=>p.wrong===0&&p.correct>0))add("perfect");if(total>=25)add("marathon");if(sorted.some(p=>p.bestStreak>=3))add("streak");if(sorted.length>1)add("triple");localStorage.setItem("jumbliasMedals",JSON.stringify(got))}
+function renderAchievements(){let got=JSON.parse(localStorage.getItem("jumbliasMedals")||"[]");$("achievementList").innerHTML=medals.map(m=>`<div class="achievement ${got.includes(m.id)?"":"locked"}"><span class="medal">${m.icon}</span><div><b>${m.name} ${got.includes(m.id)?"✓":"🔒"}</b><div class="hint">${m.desc}</div></div></div>`).join("")+`<p class="hint">فتحت ${got.length} من ${medals.length} إنجاز.</p>`}
+function renderStats(){let h=JSON.parse(localStorage.getItem("jumbliasHistory")||"[]"),matches=h.length,all=h.flatMap(x=>x.players||[]),correct=all.reduce((a,p)=>a+(p.correct||0),0),wrong=all.reduce((a,p)=>a+(p.wrong||0),0),points=all.reduce((a,p)=>a+(p.score||0),0),accuracy=correct+wrong?Math.round(correct/(correct+wrong)*100):0;$("statsContent").innerHTML=`<div class="stat-grid"><div class="stat-tile"><strong>${matches}</strong><span>ماتش اتلعب</span></div><div class="stat-tile"><strong>${points}</strong><span>نقطة اتجمعت</span></div><div class="stat-tile"><strong>${correct}</strong><span>إجابة صح</span></div><div class="stat-tile"><strong>${accuracy}%</strong><span>دقة الإجابات</span></div></div><h3>آخر الماتشات</h3>${h.slice(0,5).map((m,i)=>`<div class="resultrow"><b>${i+1}. ${esc(m.topic)}</b><span>${m.count} سؤال · ${esc(m.date)}</span></div>`).join("")||"<p class=hint>لسه مفيش بيانات. العب أول ماتش!</p>"}`}
+function renderHistory(){let h=JSON.parse(localStorage.getItem("jumbliasHistory")||"[]");$("historyList").innerHTML=h.length?h.map((m,i)=>`<div class="resultrow"><div><b>${i+1}. ${esc(m.topic)}</b><div class="hint">${esc(m.date)} · ${m.count} سؤالًا</div><small>${m.players.map(p=>esc(p.name)+": "+p.score).join(" | ")}</small></div></div>`).join(""):"<p class='hint'>لسه مفيش ماتشات متسجلة. العب أول ماتش ليك!</p>"}
+$("again").onclick=()=>show("setup");function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+</script></body></html>
